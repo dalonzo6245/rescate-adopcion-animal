@@ -3,19 +3,34 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Listado organizado de animales rescatados y casos registrados.">
+    <meta name="description" content="Listado de casos de animales rescatados y su estado actual.">
     <title>Rescates Registrados - Sistema de Control de Rescate y Adopción</title>
 </head>
 <body>
 
     <!-- Encabezado Principal -->
+    <header>
+        <img src="assets/img/logo.jpg" alt="Logo del Sistema de Rescate y Adopción Animal" width="80" height="80">
+        <h1>Sistema de Control de Rescate y Adopción Animal</h1>
+        
+        <!-- Navegación Principal -->
+        <nav aria-label="Navegación principal">
+            <ul>
+                <li><a href="index.html">Inicio / Dashboard</a></li>
+                <li><a href="reportar.html">Reportar Rescate</a></li>
+                <li><a href="rescates.html" aria-current="page">Rescates Registrados</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Contenido Principal -->
     <main>
         <section id="listado-casos">
             <h2>Listado de Casos Registrados</h2>
             <p>A continuación se presenta el registro de animales ingresados al sistema con su nivel de urgencia y estado actual.</p>
 
             <!-- Tabla de Rescates -->
-            <table border="1">
+            <table>
                 <caption>Registro General de Animales Rescatados</caption>
                 <thead>
                     <tr>
@@ -25,7 +40,7 @@
                         <th scope="col">Urgencia</th>
                         <th scope="col">Ubicación</th>
                         <th scope="col">Estado Actual</th>
-                        <th scope="col">Acciones</th> <!-- <-- NUEVA COLUMNA -->
+                        <th scope="col">Acciones</th>
                     </tr>
                 </thead>
                 <tbody>
@@ -37,7 +52,7 @@
                         <td>Av. Universitaria y Calle 12</td>
                         <td>En Tratamiento Veterinario</td>
                         <td>
-                            <button type="button">Eliminar</button> <!-- <-- NUEVO BOTÓN -->
+                            <button type="button">Eliminar</button>
                         </td>
                     </tr>
                     <tr>
@@ -76,21 +91,12 @@
                 </tbody>
             </table>
         </section>
-
-        <section id="resumen-categorias">
-            <h2>Distribución por Categorías</h2>
-            <ul>
-                <li><strong>Perros:</strong> 2 Casos (1 Adopción / 1 Clínica)</li>
-                <li><strong>Gatos:</strong> 1 Caso (Hogar Temporal)</li>
-                <li><strong>Fauna Silvestre:</strong> 1 Caso (Derivado)</li>
-            </ul>
-        </section>
     </main>
 
     <!-- Pie de Página -->
     <footer>
         <p>&copy; 2026 Universidad Técnica de Manabí - Desarrollo de Sistemas Informáticos.</p>
-        <p>Contacto: <a href="mailto:soporte@rescateanimal.com.ec">soporte@rescateanimal.com.ec</a> | Teléfono: +593 959473311</p>
+        <p>Contacto: <a href="mailto:soporte@rescateanimal.utm.edu.ec">soporte@rescateanimal.utm.edu.ec</a> | Teléfono: +593 5-263-2677</p>
     </footer>
 
 </body>
