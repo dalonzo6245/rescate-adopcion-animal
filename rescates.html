@@ -9,21 +9,6 @@
 <body>
 
     <!-- Encabezado Principal -->
-    <header>
-        <img src="assets/img/logo.jpg" alt="Logo del Sistema de Rescate y Adopción Animal" width="80" height="80">
-        <h1>Sistema de Control de Rescate y Adopción Animal</h1>
-        
-        <!-- Navegación Principal -->
-        <nav aria-label="Navegación principal">
-            <ul>
-                <li><a href="index.html">Inicio / Dashboard</a></li>
-                <li><a href="reportar.html">Reportar Rescate</a></li>
-                <li><a href="rescates.html" aria-current="page">Rescates Registrados</a></li>
-            </ul>
-        </nav>
-    </header>
-
-    <!-- Contenido Principal -->
     <main>
         <section id="listado-casos">
             <h2>Listado de Casos Registrados</h2>
@@ -40,6 +25,7 @@
                         <th scope="col">Urgencia</th>
                         <th scope="col">Ubicación</th>
                         <th scope="col">Estado Actual</th>
+                        <th scope="col">Acciones</th> <!-- <-- NUEVA COLUMNA -->
                     </tr>
                 </thead>
                 <tbody>
@@ -50,6 +36,9 @@
                         <td>Alta</td>
                         <td>Av. Universitaria y Calle 12</td>
                         <td>En Tratamiento Veterinario</td>
+                        <td>
+                            <button type="button">Eliminar</button> <!-- <-- NUEVO BOTÓN -->
+                        </td>
                     </tr>
                     <tr>
                         <td>CASO-002</td>
@@ -58,6 +47,9 @@
                         <td>Media</td>
                         <td>Sector Los Olivos, Mz. B</td>
                         <td>En Hogar Temporal</td>
+                        <td>
+                            <button type="button">Eliminar</button>
+                        </td>
                     </tr>
                     <tr>
                         <td>CASO-003</td>
@@ -66,6 +58,9 @@
                         <td>Alta</td>
                         <td>Vía a Crucita Km 4</td>
                         <td>Derivado a Autoridad Ambiental</td>
+                        <td>
+                            <button type="button">Eliminar</button>
+                        </td>
                     </tr>
                     <tr>
                         <td>CASO-004</td>
@@ -74,6 +69,9 @@
                         <td>Baja</td>
                         <td>Parque Central</td>
                         <td>Disponible para Adopción</td>
+                        <td>
+                            <button type="button">Eliminar</button>
+                        </td>
                     </tr>
                 </tbody>
             </table>
@@ -92,7 +90,7 @@
     <!-- Pie de Página -->
     <footer>
         <p>&copy; 2026 Universidad Técnica de Manabí - Desarrollo de Sistemas Informáticos.</p>
-        <p>Contacto: <a href="mailto:soporte@rescateanimal.utm.edu.ec">soporte@rescateanimal.utm.edu.ec</a> | Teléfono: +593 5-263-2677</p>
+        <p>Contacto: <a href="mailto:soporte@rescateanimal.com.ec">soporte@rescateanimal.com.ec</a> | Teléfono: +593 959473311</p>
     </footer>
 
 </body>
