@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Formulario de ingreso para un nuevo reporte de animal rescatado.">
+    <title>Reportar Rescate - Sistema de Control de Rescate y Adopción</title>
+</head>
+<body>
+
+    <!-- Encabezado Principal -->
+    <header>
+        <img src="assets/img/logo.jpg" alt="Logo del Sistema de Rescate y Adopción Animal" width="80" height="80">
+        <h1>Sistema de Control de Rescate y Adopción Animal</h1>
+        
+        <!-- Navegación Principal -->
+        <nav aria-label="Navegación principal">
+            <ul>
+                <li><a href="index.html">Inicio / Dashboard</a></li>
+                <li><a href="reportar.html" aria-current="page">Reportar Rescate</a></li>
+                <li><a href="rescates.html">Rescates Registrados</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Contenido Principal -->
+    <main>
+        <section id="seccion-reporte">
+            <h2>Ingreso de Nuevo Rescate</h2>
+            <p>Diligencie el siguiente formulario con los datos requeridos para registrar un nuevo caso en el sistema.</p>
+
+            <!-- Formulario de Captura -->
+            <form action="#" method="post">
+                
+                <fieldset>
+                    <legend>Datos Básicos del Rescate</legend>
+
+                    <p>
+                        <label for="titulo">Título del Caso / Nombre Provisional:</label><br>
+                        <input type="text" id="titulo" name="titulo" required placeholder="Ej. Perro herido en Av. Universitaria" size="40">
+                    </p>
+
+                    <p>
+                        <label for="categoria">Categoría del Animal:</label><br>
+                        <select id="categoria" name="categoria" required>
+                            <option value="">-- Seleccione una opción --</option>
+                            <option value="perros">Perros</option>
+                            <option value="gatos">Gatos</option>
+                            <option value="fauna_silvestre">Fauna Silvestre</option>
+                        </select>
+                    </p>
+                </fieldset>
+
+                <fieldset>
+                    <legend>Evaluación Médica Inicial</legend>
+
+                    <p>
+                        <label>Nivel de Urgencia Médica:</label><br>
+                        <input type="radio" id="urgencia_alta" name="urgencia" value="Alta" required>
+                        <label for="urgencia_alta">Alta (Atención inmediata / Riesgo vital)</label><br>
+
+                        <input type="radio" id="urgencia_media" name="urgencia" value="Media">
+                        <label for="urgencia_media">Media (Lesiones moderadas / Requiere valoración)</label><br>
+
+                        <input type="radio" id="urgencia_baja" name="urgencia" value="Baja">
+                        <label for="urgencia_baja">Baja (Estable / Solo resguardo)</label>
+                    </p>
+
+                    <p>
+                        <label for="descripcion">Descripción Detallada del Estado del Animal:</label><br>
+                        <textarea id="descripcion" name="descripcion" rows="6" cols="50" required placeholder="Describa detalladamente el estado de salud, lesiones visibles, conducta y condiciones de la ubicación en que fue encontrado..."></textarea>
+                    </p>
+                </fieldset>
+
+                <fieldset>
+                    <legend>Ubicación y Contacto</legend>
+
+                    <p>
+                        <label for="ubicacion">Ubicación del Hallazgo:</label><br>
+                        <input type="text" id="ubicacion" name="ubicacion" required placeholder="Ciudad, sector o dirección exacta" size="40">
+                    </p>
+
+                    <p>
+                        <label for="reportante">Nombre del Reportante:</label><br>
+                        <input type="text" id="reportante" name="reportante" required placeholder="Nombre y Apellido" size="30">
+                    </p>
+                </fieldset>
+
+                <p>
+                    <button type="submit">Registrar Reporte</button>
+                    <button type="reset">Limpiar Formulario</button>
+                </p>
+
+            </form>
+        </section>
+    </main>
+
+    <!-- Pie de Página -->
+    <footer>
+        <p>&copy; 2026 Universidad Técnica de Manabí - Desarrollo de Sistemas Informáticos.</p>
+        <p>Contacto: <a href="mailto:soporte@rescateanimal.utm.edu.ec">soporte@rescateanimal.utm.edu.ec</a> | Teléfono: +593 5-263-2677</p>
+    </footer>
+
+</body>
+</html>
