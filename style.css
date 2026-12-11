@@ -1,0 +1,345 @@
+/* ==========================================================================
+   DESIGN SYSTEM OFICIAL — SISTEMA DE CONTROL DE RESCATES Y ADOPCIONES
+   Actividad #5 | CSS3 Puro (Variables, Modelo de Cajas y Selectores Avanzados)
+   ========================================================================== */
+
+/* 1. CONFIGURACIÓN DEL DESIGN SYSTEM (:root, Tipografía y Box-Sizing) */
+:root {
+  /* Paleta de colores corporativa */
+  --color-primary: #1b6b50;         /* Verde bosque: acción principal e identidad */
+  --color-primary-dark: #134e3a;
+  --color-secondary: #2b547e;       /* Azul pizarra: acción secundaria */
+  --color-secondary-dark: #1e3c5a;
+
+  /* Colores semánticos de estado */
+  --color-success: #198754;         /* Éxito / Urgencia Baja */
+  --color-success-soft: #d1e7dd;
+  --color-warning: #b45309;         /* Advertencia / Urgencia Media */
+  --color-warning-soft: #fef3c7;
+  --color-danger: #c82333;          /* Error / Peligro / Urgencia Alta */
+  --color-danger-dark: #a71d2a;
+  --color-danger-soft: #f8d7da;
+
+  /* Colores neutros */
+  --color-bg: #f4f7f6;
+  --color-surface: #ffffff;
+  --color-text: #1f2937;
+  --color-text-muted: #6b7280;
+  --color-border: #d1d5db;
+
+  /* Tipografía base y escalas */
+  --font-base: 'Segoe UI', system-ui, -apple-system, Roboto, sans-serif;
+  --radius-sm: 0.4rem;
+  --radius-md: 0.85rem;
+  --radius-pill: 9999px;
+
+  /* Sombras reutilizables */
+  --shadow-card: 0 4px 12px rgba(0, 0, 0, 0.08);
+  --shadow-card-hover: 0 10px 24px rgba(0, 0, 0, 0.14);
+  --transition: 0.2s ease-in-out;
+}
+
+/* Regla general de modelo de cajas */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: var(--font-base);
+  font-size: 16px;
+  line-height: 1.6;
+  background-color: var(--color-bg);
+  color: var(--color-text);
+  padding: 2rem 1rem;
+}
+
+/* Estructura del catálogo de demostración */
+.ui-wrapper {
+  max-width: 1080px;
+  margin: 0 auto;
+}
+
+.ui-header {
+  text-align: center;
+  margin-bottom: 2.5rem;
+  padding-bottom: 1.5rem;
+  border-bottom: 2px solid var(--color-border);
+}
+
+.ui-header h1 {
+  color: var(--color-primary);
+  font-size: 2rem;
+  margin-bottom: 0.4rem;
+}
+
+.ui-header p {
+  color: var(--color-text-muted);
+}
+
+.ui-block {
+  background-color: var(--color-surface);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-card);
+  padding: 1.75rem;
+  margin-bottom: 2rem;
+}
+
+.ui-block > h2 {
+  font-size: 1.25rem;
+  color: var(--color-secondary);
+  border-bottom: 1px solid var(--color-border);
+  padding-bottom: 0.5rem;
+  margin-bottom: 1.25rem;
+}
+
+.ui-flex-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  align-items: center;
+}
+
+/* ==========================================================================
+   2. COMPONENTE: BOTONES (.btn) — Reutilización de clase base + modificadores
+   ========================================================================== */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.65rem 1.3rem;
+  font-family: inherit;
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: #ffffff;
+  border: none;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  transition: background-color var(--transition), box-shadow var(--transition), transform 0.1s ease;
+}
+
+.btn:active {
+  transform: translateY(1px);
+}
+
+/* Botón Primario */
+.btn-primary {
+  background-color: var(--color-primary);
+}
+
+.btn-primary:hover {
+  background-color: var(--color-primary-dark);
+}
+
+.btn-primary:focus,
+.btn-primary:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 4px rgba(27, 107, 80, 0.35);
+}
+
+/* Botón Secundario */
+.btn-secondary {
+  background-color: var(--color-secondary);
+}
+
+.btn-secondary:hover {
+  background-color: var(--color-secondary-dark);
+}
+
+.btn-secondary:focus,
+.btn-secondary:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 4px rgba(43, 84, 126, 0.35);
+}
+
+/* Botón de Peligro */
+.btn-danger {
+  background-color: var(--color-danger);
+}
+
+.btn-danger:hover {
+  background-color: var(--color-danger-dark);
+}
+
+.btn-danger:focus,
+.btn-danger:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 4px rgba(200, 35, 51, 0.35);
+}
+
+/* ==========================================================================
+   3. COMPONENTE: FORMULARIOS (.form-control, input, select)
+   ========================================================================== */
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 1.25rem;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.form-group > label {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--color-text);
+}
+
+/* Selector agrupado y de atributo para campos de texto y listas desplegables */
+.form-control,
+input[type="text"].form-control,
+select.form-control {
+  width: 100%;
+  padding: 0.65rem 0.9rem;
+  font-family: inherit;
+  font-size: 0.95rem;
+  color: var(--color-text);
+  background-color: var(--color-surface);
+  border: 1.5px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  transition: border-color var(--transition), box-shadow var(--transition);
+}
+
+.form-control:hover {
+  border-color: #9ca3af;
+}
+
+/* Sombreado e iluminación al hacer clic / recibir foco */
+.form-control:focus {
+  outline: none;
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 4px rgba(27, 107, 80, 0.22);
+}
+
+/* ==========================================================================
+   4. COMPONENTE: ALERTAS / BADGES (.badge)
+   ========================================================================== */
+.badge {
+  display: inline-block;
+  padding: 0.28rem 0.8rem;
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  border-radius: var(--radius-pill);
+}
+
+/* Urgencia Alta (Error / Peligro) */
+.badge-high {
+  background-color: var(--color-danger-soft);
+  color: var(--color-danger);
+  border: 1px solid rgba(200, 35, 51, 0.35);
+}
+
+/* Urgencia Media (Advertencia) */
+.badge-medium {
+  background-color: var(--color-warning-soft);
+  color: var(--color-warning);
+  border: 1px solid rgba(180, 83, 9, 0.35);
+}
+
+/* Urgencia Baja (Éxito / Estable) */
+.badge-low {
+  background-color: var(--color-success-soft);
+  color: var(--color-success);
+  border: 1px solid rgba(25, 135, 84, 0.35);
+}
+
+/* ==========================================================================
+   5. COMPONENTE: TARJETAS DE ANIMALES (.card)
+   ========================================================================== */
+.cards-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 1.5rem;
+}
+
+.card {
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-card);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  transition: transform var(--transition), box-shadow var(--transition);
+}
+
+.card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-card-hover);
+}
+
+.card-header-visual {
+  height: 130px;
+  background: linear-gradient(135deg, var(--color-primary), var(--color-secondary));
+  color: #ffffff;
+  font-size: 2.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.card-body {
+  padding: 1.25rem;
+  flex-grow: 1;
+}
+
+.card-title-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 0.5rem;
+}
+
+.card-title {
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: var(--color-text);
+}
+
+.card-subtitle {
+  font-size: 0.85rem;
+  color: var(--color-text-muted);
+  margin-bottom: 0.75rem;
+}
+
+.card-description {
+  font-size: 0.93rem;
+  color: var(--color-text);
+}
+
+.card-footer {
+  padding: 1rem 1.25rem;
+  background-color: #f9fafb;
+  border-top: 1px solid var(--color-border);
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.6rem;
+}
+
+/* ==========================================================================
+   6. ADAPTABILIDAD Y ACCESIBILIDAD DE LOS COMPONENTES
+   ========================================================================== */
+@media (max-width: 600px) {
+  body {
+    padding: 1rem 0.65rem;
+  }
+
+  .ui-flex-row .btn,
+  .card-footer .btn {
+    width: 100%;
+  }
+
+  .card-footer {
+    flex-direction: column;
+  }
+}

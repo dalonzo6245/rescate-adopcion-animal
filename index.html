@@ -1,61 +1,123 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Dashboard principal del Sistema de Control de Rescate y Adopción Animal.">
-    <title>Inicio - Sistema de Control de Rescate y Adopción</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Design System (UI Kit) — Sistema de Rescates y Adopciones</title>
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-    <!-- Encabezado Principal -->
-    <header>
-        <img src="assets/img/logo.jpg" alt="Logo del Sistema de Rescate y Adopción Animal" width="80" height="80">
-        <h1>Sistema de Control de Rescate y Adopción Animal</h1>
-        
-        <!-- Navegación Principal -->
-        <nav aria-label="Navegación principal">
-            <ul>
-                <li><a href="index.html" aria-current="page">Inicio / Dashboard</a></li>
-                <li><a href="reportar.html">Reportar Rescate</a></li>
-                <li><a href="rescates.html">Rescates Registrados</a></li>
-            </ul>
-        </nav>
+  <main class="ui-wrapper">
+    <header class="ui-header">
+      <h1>Patitas Seguras - UI Kit Oficial</h1>
+      <p>Colección de componentes reutilizables en CSS3 puro para el Sistema de Control de Rescates y Adopciones Animales.</p>
     </header>
 
-    <!-- Contenido Principal -->
-    <main>
-        <!-- Sección de Bienvenida -->
-        <section id="bienvenida">
-            <h2>Bienvenido al Sistema de Rescate y Adopción</h2>
-            <p>Esta plataforma permite gestionar de manera eficiente los reportes de animales rescatados, coordinar atención médica de urgencia y facilitar los procesos de adopción responsable.</p>
-        </section>
+    <!-- 1. BOTONES -->
+    <section class="ui-block" aria-labelledby="titulo-botones">
+      <h2 id="titulo-botones">1. Botones (.btn)</h2>
+      <div class="ui-flex-row">
+        <button type="button" class="btn btn-primary">Registrar Rescate (Primario)</button>
+        <button type="button" class="btn btn-secondary">Consultar Expediente (Secundario)</button>
+        <button type="button" class="btn btn-danger">Cancelar / Eliminar Caso (Peligro)</button>
+      </div>
+    </section>
 
-        <!-- Sección de Resumen del Refugio -->
-        <section id="resumen-refugio">
-            <h2>Resumen del Refugio</h2>
-            
-            <article id="estadisticas">
-                <h3>Estadísticas Generales</h3>
-                <ul>
-                    <li><strong>Casos Atendidos este Mes:</strong> 24</li>
-                    <li><strong>Animales en Recuperación:</strong> 10</li>
-                    <li><strong>Adoptados este Mes:</strong> 14</li>
-                </ul>
-            </article>
+    <!-- 2. ALERTAS / BADGES -->
+    <section class="ui-block" aria-labelledby="titulo-badges">
+      <h2 id="titulo-badges">2. Alertas de Urgencia y Estado (.badge)</h2>
+      <div class="ui-flex-row">
+        <span class="badge badge-high">Urgencia Alta</span>
+        <span class="badge badge-medium">Urgencia Media</span>
+        <span class="badge badge-low">Urgencia Baja / Disponible</span>
+      </div>
+    </section>
 
-            <article id="mision">
-                <h3>Nuestra Misión</h3>
-                <p>Brindar una respuesta rápida a casos de abandono y maltrato animal, garantizando atención médica, refugio seguro y reubicación en hogares responsables.</p>
-            </article>
-        </section>
-    </main>
+    <!-- 3. FORMULARIOS -->
+    <section class="ui-block" aria-labelledby="titulo-formularios">
+      <h2 id="titulo-formularios">3. Campos de Formulario (.form-control)</h2>
+      <form class="form-grid" action="#" method="post">
+        <div class="form-group">
+          <label for="nombre-animal">Nombre del Animal</label>
+          <input type="text" id="nombre-animal" class="form-control" placeholder="Ej. Rocky, Luna, Mishi...">
+        </div>
 
-    <!-- Pie de Página -->
-    <footer>
-        <p>&copy; 2026 Universidad Técnica de Manabí - Desarrollo de Sistemas Informáticos.</p>
-        <p>Contacto: <a href="mailto:soporte@rescateanimal.com.ec">soporte@rescateanimal.com.ec</a> | Teléfono: +593 959473311</p>
-    </footer>
+        <div class="form-group">
+          <label for="especie-animal">Especie</label>
+          <select id="especie-animal" class="form-control">
+            <option value="">Seleccione una especie...</option>
+            <option value="canino">Canino</option>
+            <option value="felino">Felino</option>
+            <option value="otro">Otro</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="urgencia-caso">Prioridad del Rescate</label>
+          <select id="urgencia-caso" class="form-control">
+            <option value="alta">Alta (Atención veterinaria urgente)</option>
+            <option value="media">Media (En observación)</option>
+            <option value="baja">Baja (Listo para adopción)</option>
+          </select>
+        </div>
+      </form>
+    </section>
+
+    <!-- 4. TARJETAS DE ANIMALES -->
+    <section class="ui-block" aria-labelledby="titulo-tarjetas">
+      <h2 id="titulo-tarjetas">4. Tarjetas de Información Animal (.card)</h2>
+      <div class="cards-grid">
+        
+        <article class="card">
+          <div class="card-header-visual" role="img" aria-label="Perro rescatado">🐶</div>
+          <div class="card-body">
+            <div class="card-title-row">
+              <h3 class="card-title">Rocky</h3>
+              <span class="badge badge-high">Urgencia Alta</span>
+            </div>
+            <p class="card-subtitle">Canino • Mestizo • 3 años</p>
+            <p class="card-description">Rescatado con fractura en extremidad posterior. Requiere intervención quirúrgica inmediata.</p>
+          </div>
+          <div class="card-footer">
+            <button type="button" class="btn btn-secondary">Ficha Médica</button>
+            <button type="button" class="btn btn-danger">Emergencia</button>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-header-visual" role="img" aria-label="Gato en recuperación">🐱</div>
+          <div class="card-body">
+            <div class="card-title-row">
+              <h3 class="card-title">Mishi</h3>
+              <span class="badge badge-medium">Urgencia Media</span>
+            </div>
+            <p class="card-subtitle">Felino • Común Europeo • 8 meses</p>
+            <p class="card-description">En tratamiento por deshidratación leve y control antiparasitario. Evolución estable.</p>
+          </div>
+          <div class="card-footer">
+            <button type="button" class="btn btn-secondary">Seguimiento</button>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-header-visual" role="img" aria-label="Perro en adopción">🐕</div>
+          <div class="card-body">
+            <div class="card-title-row">
+              <h3 class="card-title">Canela</h3>
+              <span class="badge badge-low">Urgencia Baja</span>
+            </div>
+            <p class="card-subtitle">Canino • Labrador Mix • 2 años</p>
+            <p class="card-description">Vacunada, esterilizada y desparasitada. Apta para proceso de adopción responsable.</p>
+          </div>
+          <div class="card-footer">
+            <button type="button" class="btn btn-primary">Adoptar</button>
+          </div>
+        </article>
+
+      </div>
+    </section>
+  </main>
 
 </body>
 </html>
