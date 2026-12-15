@@ -1,0 +1,288 @@
+/* ==========================================================================
+   LAYOUT ESTRUCTURAL Y DISEÑO ADAPTABLE (Actividad #6)
+   Extiende las variables y componentes de uikit.css
+   ========================================================================== */
+
+body {
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* 1. HEADER Y NAVEGACIÓN FLEXIBLE (FLEXBOX) */
+.site-header {
+  background-color: var(--color-primary);
+  color: #ffffff;
+  padding: 1rem 2rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1rem;
+  box-shadow: var(--shadow-card);
+}
+
+.site-brand {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.site-brand img {
+  border-radius: var(--radius-pill);
+  border: 2px solid #ffffff;
+  object-fit: cover;
+}
+
+.site-brand h1 {
+  font-size: 1.3rem;
+  font-weight: 700;
+  color: #ffffff;
+}
+
+.site-nav ul {
+  list-style: none;
+  display: flex;
+  gap: 0.65rem;
+}
+
+.site-nav a {
+  display: inline-block;
+  text-decoration: none;
+  color: #ffffff;
+  padding: 0.55rem 1rem;
+  border-radius: var(--radius-sm);
+  font-weight: 600;
+  font-size: 0.95rem;
+  transition: background-color var(--transition);
+}
+
+.site-nav a:hover,
+.site-nav a[aria-current="page"] {
+  background-color: var(--color-primary-dark);
+}
+
+/* 2. CONTENEDOR PRINCIPAL Y DASHBOARD GRID (CSS GRID) */
+.main-container {
+  width: 100%;
+  max-width: 1140px;
+  margin: 2rem auto;
+  padding: 0 1.25rem;
+  flex: 1;
+}
+
+.section-heading {
+  color: var(--color-primary);
+  font-size: 1.5rem;
+  margin-bottom: 0.5rem;
+}
+
+.section-subtitle {
+  color: var(--color-text-muted);
+  margin-bottom: 1.25rem;
+}
+
+.dashboard-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1.5rem;
+  margin-top: 1.25rem;
+}
+
+.stats-grid {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.85rem;
+  margin-top: 1rem;
+}
+
+.stat-box {
+  background-color: var(--color-bg);
+  border-left: 4px solid var(--color-primary);
+  border-radius: var(--radius-sm);
+  padding: 0.9rem;
+}
+
+.stat-box strong {
+  display: block;
+  font-size: 0.82rem;
+  color: var(--color-text-muted);
+  margin-bottom: 0.25rem;
+}
+
+.stat-value {
+  font-size: 1.65rem;
+  font-weight: 700;
+  color: var(--color-primary);
+}
+
+/* 3. FORMULARIO RESPONSIVO (reportar.html) */
+.form-section-fieldset {
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  padding: 1.25rem;
+  margin-bottom: 1.25rem;
+}
+
+.form-section-fieldset legend {
+  padding: 0 0.5rem;
+  font-weight: 700;
+  color: var(--color-secondary);
+}
+
+.form-span-full {
+  grid-column: 1 / -1;
+}
+
+textarea.form-control {
+  width: 100%;
+  padding: 0.65rem 0.9rem;
+  font-family: inherit;
+  font-size: 0.95rem;
+  color: var(--color-text);
+  background-color: var(--color-surface);
+  border: 1.5px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  resize: vertical;
+  transition: border-color var(--transition), box-shadow var(--transition);
+}
+
+textarea.form-control:focus {
+  outline: none;
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 4px rgba(27, 107, 80, 0.22);
+}
+
+.radio-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  margin-top: 0.25rem;
+}
+
+.radio-item {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.95rem;
+  cursor: pointer;
+}
+
+/* 4. TABLA DE RESCATES ESTILIZADA CON UI KIT (rescates.html) */
+.table-responsive {
+  width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.table-uikit {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+  font-size: 0.94rem;
+}
+
+.table-uikit caption {
+  text-align: left;
+  font-weight: 600;
+  color: var(--color-text-muted);
+  padding: 1rem 1.25rem 0.5rem;
+}
+
+.table-uikit thead th {
+  background-color: var(--color-secondary);
+  color: #ffffff;
+  font-weight: 600;
+  padding: 0.85rem 1rem;
+}
+
+.table-uikit tbody td {
+  padding: 0.85rem 1rem;
+  border-bottom: 1px solid var(--color-border);
+  vertical-align: middle;
+}
+
+.table-uikit tbody tr:hover {
+  background-color: #f9fafb;
+}
+
+.btn-sm {
+  padding: 0.4rem 0.85rem;
+  font-size: 0.85rem;
+}
+
+/* 5. FOOTER */
+.site-footer {
+  background-color: var(--color-text);
+  color: #e5e7eb;
+  text-align: center;
+  padding: 1.25rem 1rem;
+  font-size: 0.9rem;
+  margin-top: auto;
+}
+
+.site-footer a {
+  color: var(--color-success-soft);
+}
+
+/* 6. MEDIA QUERIES — TABLET (<= 992px) Y MÓVIL (< 768px) */
+@media (max-width: 992px) {
+  .dashboard-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 768px) {
+  .site-header {
+    flex-direction: column;
+    align-items: stretch;
+    padding: 1rem;
+  }
+
+  .site-brand {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .site-nav ul {
+    flex-direction: column;
+    width: 100%;
+  }
+
+  .site-nav a {
+    display: block;
+    width: 100%;
+    text-align: center;
+    background-color: rgba(255, 255, 255, 0.12);
+  }
+
+  .stats-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .form-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .ui-flex-row {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .ui-flex-row .btn {
+    width: 100%;
+  }
+
+  .table-uikit {
+    width: 100%;
+    font-size: 0.86rem;
+  }
+}
