@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Dashboard principal del Sistema de Control de Rescate y Adopción Animal.">
+    <title>Inicio - Sistema de Control de Rescate y Adopción</title>
+    <link rel="stylesheet" href="css/uikit.css">
+    <link rel="stylesheet" href="css/layout.css">
+</head>
+<body>
+
+    <!-- Encabezado Principal -->
+    <header class="site-header">
+        <div class="site-brand">
+            <img src="assets/img/logo.jpg" alt="Logo del Sistema de Rescate y Adopción Animal" width="64" height="64">
+            <h1>Sistema de Control de Rescate y Adopción Animal</h1>
+        </div>
+        
+        <!-- Navegación Principal -->
+        <nav class="site-nav" aria-label="Navegación principal">
+            <ul>
+                <li><a href="index.html" aria-current="page">Inicio / Dashboard</a></li>
+                <li><a href="reportar.html">Reportar Rescate</a></li>
+                <li><a href="rescates.html">Rescates Registrados</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Contenido Principal -->
+    <main class="main-container">
+        <!-- Sección de Bienvenida -->
+        <section id="bienvenida" class="card">
+            <div class="card-body">
+                <h2 class="section-heading">Bienvenido al Sistema de Rescate y Adopción</h2>
+                <p class="card-description">Esta plataforma permite gestionar de manera eficiente los reportes de animales rescatados, coordinar atención médica de urgencia y facilitar los procesos de adopción responsable.</p>
+            </div>
+        </section>
+
+        <!-- Sección de Resumen del Refugio -->
+        <section id="resumen-refugio">
+            <h2 class="section-heading">Resumen del Refugio</h2>
+            
+            <div class="dashboard-grid">
+                <article id="estadisticas" class="card">
+                    <div class="card-body">
+                        <h3 class="card-title">Estadísticas Generales</h3>
+                        <ul class="stats-grid">
+                            <li class="stat-box">
+                                <strong>Atendidos este Mes</strong>
+                                <span class="stat-value">24</span>
+                            </li>
+                            <li class="stat-box">
+                                <strong>En Recuperación</strong>
+                                <span class="stat-value">10</span>
+                            </li>
+                            <li class="stat-box">
+                                <strong>Adoptados este Mes</strong>
+                                <span class="stat-value">14</span>
+                            </li>
+                        </ul>
+                    </div>
+                </article>
+
+                <article id="mision" class="card">
+                    <div class="card-body">
+                        <h3 class="card-title">Nuestra Misión</h3>
+                        <p class="card-description">Brindar una respuesta rápida a casos de abandono y maltrato animal, garantizando atención médica, refugio seguro y reubicación en hogares responsables.</p>
+                    </div>
+                </article>
+            </div>
+        </section>
+    </main>
+
+    <!-- Pie de Página -->
+    <footer class="site-footer">
+        <p>&copy; 2026 Universidad Técnica de Manabí - Desarrollo de Sistemas Informáticos.</p>
+        <p>Contacto: <a href="mailto:soporte@rescateanimal.com.ec">soporte@rescateanimal.com.ec</a> | Teléfono: +593 959473311</p>
+    </footer>
+
+</body>
+</html>
